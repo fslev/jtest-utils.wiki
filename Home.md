@@ -1,4 +1,4 @@
-# Jtest Utils documentation
+# JTest Utils documentation
 
 # Features
 - [Compare mechanisms](https://github.com/fslev/jtest-utils/wiki/Compare-mechanisms)

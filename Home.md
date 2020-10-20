@@ -7,7 +7,6 @@
 
 #### Included dependencies that are worth mentioning:
 
-* [**cucumber-guice**](https://github.com/cucumber/cucumber-jvm/tree/master/guice)
 * [**xml-unit**](https://github.com/xmlunit/xmlunit)
 * [**json-compare**](https://github.com/fslev/json-compare)
 * [**apache-http-client**](https://github.com/apache/httpcomponents-client)

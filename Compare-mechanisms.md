@@ -7,6 +7,18 @@ Two objects are compared by using 4 types of matching mechanisms, in this order:
 
 ### Matching mechanisms 
 The following types of matching mechanisms are supported:
+* ### Objects
+Objects are matched using the following comparison flow:
+- if objects are JSONs then match
+-- if not, if objects are XMLs then match
+--- if not, match objects as simple Strings
+ 
+```java
+String expected = "{\"!b\":val1\",\"a\":\"val2\"}";
+String actual = "{\"a\":\"val2\",\"c\":\"val1\"}";
+ObjectMatcher.match("Some message",expected, actual); //comparison passes
+```
+
 * ### JSONs (String, JsonNode) via [**json-compare**](https://github.com/fslev/json-compare)
 ```java
 String expected = "{\"!b\":val1\",\"a\":\"val2\"}";

@@ -9,10 +9,11 @@ Two objects are compared by using 4 types of matching mechanisms, in this order:
 The following types of matching mechanisms are supported:
 * ### Objects
 Objects are matched using the following comparison flow:
-- if objects are JSONs then match  
--- if not, if objects are XMLs then match  
---- if not, match objects as simple Strings  
- 
+```
+  if objects are JSONs then match  
+  |_ if not, if objects are XMLs then match  
+     |_ if not, match objects as simple Strings  
+``` 
 ```java
 String expected = "{\"!b\":val1\",\"a\":\"val2\"}";
 String actual = "{\"a\":\"val2\",\"c\":\"val1\"}";

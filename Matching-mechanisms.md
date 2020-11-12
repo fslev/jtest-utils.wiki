@@ -1,5 +1,5 @@
 ## 1. Match objects
-Two objects are compared by using 4 types of matching mechanisms, in this order:
+Two objects are matched by using 4 types of matching mechanisms, in this order:
 - If objects are JSONs, then compare
 - If objects are XMLs, then compare
 - If expected object is a String and contains valid regular expressions then match with the actual object

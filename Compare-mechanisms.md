@@ -1,4 +1,4 @@
-## 1. Compare objects
+## 1. Match objects
 Two objects are compared by using 4 types of matching mechanisms, in this order:
 - If objects are JSONs, then compare
 - If objects are XMLs, then compare

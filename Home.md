@@ -1,7 +1,7 @@
 # JTest Utils documentation
 
 # Features
-- [Compare mechanisms](https://github.com/fslev/jtest-utils/wiki/Compare-mechanisms)
+- [Matching mechanisms](https://github.com/fslev/jtest-utils/wiki/Matching-mechanisms)
 - [Customized clients](https://github.com/fslev/jtest-utils/wiki/Customized-clients)
 - Other utility classes
 

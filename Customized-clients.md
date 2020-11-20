@@ -11,8 +11,8 @@ HttpClient client = new HttpClient.Builder()
                 .address("http://example.com")
                 .path("/user/")
                 .method(Method.POST)
-                .addHeader("auth", "authCode")
-                .addQueryParam("host","google.ro")
+                .header("auth", "authCode")
+                .queryParam("host","google.ro")
                 .entity("{\"a\":\"some json value\"}")
                 .build();
 HttpResponse response = client.execute();

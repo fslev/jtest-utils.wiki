@@ -72,7 +72,7 @@ This is a special type of comparison. It matches the org.apache.http.HttpRespons
 ```
 {
   "status": "<text>" | number,
-  "headers": {<jsonObject>},
+  "headers": [{"name":"value"}, ...],
   "reason": "<text>",
   "body": "<text>" | [<jsonArray>] | {<jsonObject>}
 }

@@ -53,16 +53,16 @@ String actual = "some [dummy text";
 ObjectMatcher.matchString("Some message",expected, actual); //comparison passes
 ```  
 
-## 2. Poll and match
+## 2. Polling until successful match
 Match until condition is met or until timeout:
 ```java
-   public static Map<String, Object> pollAndMatch(String message, Object expected, Supplier<Object> actualObjectSupplier, Integer pollDurationInSeconds,Long pollIntervalInMillis, Double exponentialBackOff, MatchCondition... matchConditions) 
+   public static Map<String, Object> match(String message, Object expected, Supplier<Object> actualObjectSupplier, Integer pollingDurationSeconds,Long pollingIntervalMillis, Double exponentialBackOff, MatchCondition... matchConditions) 
 ```
 Example:
 ```java
 // Compare every 1000 millis until generated random number is 3 or until the timeout of 10s is reached  
 int expected = 3;
-ObjectMatcher.pollAndMatch("Comparison failed", expected, () -> generateRandomNumber(), 30, 3000, 1.0);
+ObjectMatcher.match("Comparison failed", expected, () -> generateRandomNumber(), 30, 3000, 1.0);
 ```
 ## 3. Match HTTP response
 ```

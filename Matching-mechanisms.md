@@ -109,3 +109,13 @@ String actual = "{\"a\":\"val2\",\"c\":\"val1\"}";
 ObjectMatcher.match("message", expected, actual, MatchCondition.JSON_NON_EXTENSIBLE_OBJECT); //comparison fails
 ObjectMatcher.match("message", expected, actual, MatchCondition.JSON_NON_EXTENSIBLE_OBJECT, MatchCondition.DO_NOT_MATCH); //comparison passes
 ```
+# Capture groups
+Expected object may contain capture groups delimited by **~[** and **]**.
+```
+String expected = "~[prop1],\n This is a ~[prop2]\n ~[prop3]!";
+String actual = "Hello,\n This is a world of many nations \n And 7 continents...!";
+Map<String, Object> symbols = ObjectMatcher.match(null, expected, actual);
+assertEquals("Hello", symbols.get("prop1"));
+assertEquals("world of many nations ", symbols.get("prop2"));
+assertEquals("And 7 continents...", symbols.get("prop3"));
+```

@@ -40,7 +40,7 @@ String expected = "<struct><int a=1>some .* text</int><boolean>false</boolean></
 String actual = "<struct><int a=1>some dummy text</int><boolean>false</boolean></struct>";
 ObjectMatcher.matchXml("Some message",expected, actual); //comparison passes
 ```      
-* ### Strings, using regex support   
+* ### Match Strings, using regex support   
 ```java
 String expected = "some .* text";
 String actual = "some dummy text";

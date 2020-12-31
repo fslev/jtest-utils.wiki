@@ -114,8 +114,8 @@ Expected object may contain capture groups delimited by **_~[_** and **_]_**.
 ```
 String expected = "~[prop1],\n This is a ~[prop2]\n ~[prop3]!";
 String actual = "Hello,\n This is a world of many nations \n And 7 continents...!";
-Map<String, Object> symbols = ObjectMatcher.match(null, expected, actual);
-assertEquals("Hello", symbols.get("prop1"));
-assertEquals("world of many nations ", symbols.get("prop2"));
-assertEquals("And 7 continents...", symbols.get("prop3"));
+Map<String, Object> props = ObjectMatcher.match(null, expected, actual);
+assertEquals("Hello", props.get("prop1"));
+assertEquals("world of many nations ", props.get("prop2"));
+assertEquals("And 7 continents...", props.get("prop3"));
 ```

@@ -26,14 +26,15 @@ String expected = "{\"!b\":val1\",\"a\":\"val2\"}";
 String actual = "{\"a\":\"val2\",\"c\":\"val1\"}";
 ObjectMatcher.matchJson("Some message",expected, actual); //comparison passes
 ```
-* ### JSON convertible Java objects  
+* ### Match JSON convertible Java objects  
      
 ```java
 List<String> expected = Arrays.asList(new String[]{"a", "b", "c", ".*"});
 List<String> actual = Arrays.asList(new String[]{"c", "a", "c", "b"});
 ObjectMatcher.matchJson("Some message",expected, actual); //comparison passes
 ```   
-* ### XMLs via [**xml-unit**](https://github.com/xmlunit/xmlunit)
+* ### Match XMLs
+More details: [**xml-unit**](https://github.com/xmlunit/xmlunit)
 ```java
 String expected = "<struct><int a=1>some .* text</int><boolean>false</boolean></struct>";
 String actual = "<struct><int a=1>some dummy text</int><boolean>false</boolean></struct>";

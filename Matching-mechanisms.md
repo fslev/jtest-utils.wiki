@@ -1,4 +1,4 @@
-## Matching mechanisms 
+# Matching mechanisms 
 The following types of matching mechanisms are supported:
 
 * ### Match objects
@@ -72,7 +72,7 @@ ObjectMatcher.matchHttpResponse("Failed comparison", "{\"status\": 200, \"body\"
 ```
 Each HTTP response field (status, headers, body, reason) is matched using the compare mechanisms from above.
 
-## Polling until successful match
+# Polling until successful match
 Match until condition is met or until timeout:
 ```java
    public static Map<String, Object> match(String message, Object expected, Supplier<Object> actualObjectSupplier, Integer pollingDurationSeconds,Long pollingIntervalMillis, Double exponentialBackOff, MatchCondition... matchConditions) 
@@ -84,7 +84,7 @@ int expected = 3;
 ObjectMatcher.match("Comparison failed", expected, () -> generateRandomNumber(), 30, 3000, 1.0);
 ```
 
-## 4. Matching conditions
+# Matching conditions
 The following match conditions can be used while comparing two objects:
 ```java
 public enum MatchCondition {

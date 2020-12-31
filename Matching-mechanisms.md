@@ -1,18 +1,17 @@
-## 1. Match objects
+## Matching mechanisms 
+The following types of matching mechanisms are supported:
+
+* ### Match objects
 Two objects are matched by using 4 types of matching mechanisms, in this order:
 - If objects are JSONs, then match
 - If objects are XMLs, then match
 - If expected object is a String and contains valid regular expressions then match with the actual object
 - If any of the matching mechanisms from above cannot be applied, then objects are matched using equals().
 
-### Matching mechanisms 
-The following types of matching mechanisms are supported:
-* ### Objects
-Objects are matched using the following comparison flow:
 ```
   if objects are JSONs then match  
   |_ if not, if objects are XMLs then match  
-     |_ if not, match objects as simple Strings  
+     |_ if not, match objects as simple Strings, using java java.util.regex.Matcher.matches() or .equals()  
 ``` 
 ```java
 String expected = "{\"!b\":val1\",\"a\":\"val2\"}";
@@ -20,7 +19,8 @@ String actual = "{\"a\":\"val2\",\"c\":\"val1\"}";
 ObjectMatcher.match("Some message",expected, actual); //comparison passes
 ```
 
-* ### JSONs (String, JsonNode) via [**json-compare**](https://github.com/fslev/json-compare)
+* ### Match JSONs 
+More details: [**json-compare**](https://github.com/fslev/json-compare)
 ```java
 String expected = "{\"!b\":val1\",\"a\":\"val2\"}";
 String actual = "{\"a\":\"val2\",\"c\":\"val1\"}";
@@ -53,7 +53,7 @@ String actual = "some [dummy text";
 ObjectMatcher.matchString("Some message",expected, actual); //comparison passes
 ```  
 
-## 2. Polling until successful match
+## Polling until successful match
 Match until condition is met or until timeout:
 ```java
    public static Map<String, Object> match(String message, Object expected, Supplier<Object> actualObjectSupplier, Integer pollingDurationSeconds,Long pollingIntervalMillis, Double exponentialBackOff, MatchCondition... matchConditions) 

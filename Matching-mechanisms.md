@@ -110,7 +110,7 @@ ObjectMatcher.match("message", expected, actual, MatchCondition.JSON_NON_EXTENSI
 ObjectMatcher.match("message", expected, actual, MatchCondition.JSON_NON_EXTENSIBLE_OBJECT, MatchCondition.DO_NOT_MATCH); //comparison passes
 ```
 # Capture groups
-Expected object may contain capture groups delimited by **~[** and **]**.
+Expected object may contain capture groups delimited by **_~[_** and **_]_**.
 ```
 String expected = "~[prop1],\n This is a ~[prop2]\n ~[prop3]!";
 String actual = "Hello,\n This is a world of many nations \n And 7 continents...!";

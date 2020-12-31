@@ -19,21 +19,21 @@ String actual = "{\"a\":\"val2\",\"c\":\"val1\"}";
 ObjectMatcher.match("Some message",expected, actual); //comparison passes
 ```
 
-* ### Match JSONs 
+* ### Match JSON objects
 More details: [**json-compare**](https://github.com/fslev/json-compare)
 ```java
 String expected = "{\"!b\":val1\",\"a\":\"val2\"}";
 String actual = "{\"a\":\"val2\",\"c\":\"val1\"}";
 ObjectMatcher.matchJson("Some message",expected, actual); //comparison passes
 ```
-* ### Match JSON convertible Java objects  
+* ### Match JSON convertible objects  
      
 ```java
 List<String> expected = Arrays.asList(new String[]{"a", "b", "c", ".*"});
 List<String> actual = Arrays.asList(new String[]{"c", "a", "c", "b"});
 ObjectMatcher.matchJson("Some message",expected, actual); //comparison passes
 ```   
-* ### Match XMLs
+* ### Match XML objects
 More details: [**xml-unit**](https://github.com/xmlunit/xmlunit)
 ```java
 String expected = "<struct><int a=1>some .* text</int><boolean>false</boolean></struct>";
@@ -46,14 +46,14 @@ String expected = "some .* text";
 String actual = "some dummy text";
 ObjectMatcher.matchString("Some message",expected, actual); //comparison passes
 ```  
-* ### equals() 
+* ### .equals() 
 (expected contains an invalid regex and pattern cannot compile. Thus, objects are compared using the equals method) 
 ```java
 String expected = "some [dummy text";
 String actual = "some [dummy text";
 ObjectMatcher.matchString("Some message",expected, actual); //comparison passes
 ```  
-* ###  Match HTTP response
+* ###  Match HTTP Response objects
 ```
     public static <T extends HttpResponse> Map<String, Object> matchHttpResponse(String message, Object expected, T actual, MatchCondition... matchConditions)
 ```
@@ -71,7 +71,10 @@ Example:
 CloseableHttpResponse response = builder.build().execute();
 ObjectMatcher.matchHttpResponse("Failed comparison", "{\"status\": 200, \"body\" : {\"text\": \"lorem ipsum\"}}", response);
 ```
-Each HTTP response field (status, headers, body, reason) is matched using the compare mechanisms from above.
+HTTP response status and reason are matched using the String matching mechanism.  
+HTTP response headers are matched using the JSON matching mechanism.  
+HTTP response body/entity is matched using the generic object matching mechanism (if entity is JSON, then match as JSON, if XML, then apply the XML matching mechanism, otherwise match as simple String).
+
 
 # Polling until successful match
 Match until condition is met or until timeout:

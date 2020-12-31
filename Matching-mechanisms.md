@@ -5,13 +5,14 @@ The following types of matching mechanisms are supported:
 Two objects are matched by using 4 types of matching mechanisms, in this order:
 - If objects are JSONs, then match
 - If objects are XMLs, then match
-- If expected object is a String and contains valid regular expressions then match with the actual object. Numbers and nulls are automatically treated as Strings.  
+- Otherwise, if expected object is a String and contains valid regular expressions then match with the actual object. Numbers and nulls are automatically treated as Strings.  
 - If any of the matching mechanisms from above cannot be applied, then objects are matched using equals().
 
 ```
   if objects are JSONs then match  
   |_ if not, if objects are XMLs then match  
-     |_ if not, match objects as simple Strings, using java java.util.regex.Matcher.matches() or .equals()  
+     |_ if not, if objects are Strings, match using java java.util.regex.Matcher.matches()
+        |_ otherwise, match objects by using .equals()  
 ``` 
 ```java
 String expected = "{\"!b\":val1\",\"a\":\"val2\"}";
@@ -20,7 +21,7 @@ ObjectMatcher.match("Some message",expected, actual); //comparison passes
 ```
 
 * ### Match JSON objects
-More details: [**json-compare**](https://github.com/fslev/json-compare)
+Based on [**json-compare**](https://github.com/fslev/json-compare)
 ```java
 String expected = "{\"!b\":val1\",\"a\":\"val2\"}";
 String actual = "{\"a\":\"val2\",\"c\":\"val1\"}";
@@ -34,7 +35,7 @@ List<String> actual = Arrays.asList(new String[]{"c", "a", "c", "b"});
 ObjectMatcher.matchJson("Some message",expected, actual); //comparison passes
 ```   
 * ### Match XML objects
-More details: [**xml-unit**](https://github.com/xmlunit/xmlunit)
+Based on [**xml-unit**](https://github.com/xmlunit/xmlunit)
 ```java
 String expected = "<struct><int a=1>some .* text</int><boolean>false</boolean></struct>";
 String actual = "<struct><int a=1>some dummy text</int><boolean>false</boolean></struct>";

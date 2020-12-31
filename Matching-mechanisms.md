@@ -52,19 +52,7 @@ String expected = "some [dummy text";
 String actual = "some [dummy text";
 ObjectMatcher.matchString("Some message",expected, actual); //comparison passes
 ```  
-
-## Polling until successful match
-Match until condition is met or until timeout:
-```java
-   public static Map<String, Object> match(String message, Object expected, Supplier<Object> actualObjectSupplier, Integer pollingDurationSeconds,Long pollingIntervalMillis, Double exponentialBackOff, MatchCondition... matchConditions) 
-```
-Example:
-```java
-// Compare every 1000 millis until generated random number is 3 or until the timeout of 10s is reached  
-int expected = 3;
-ObjectMatcher.match("Comparison failed", expected, () -> generateRandomNumber(), 30, 3000, 1.0);
-```
-## 3. Match HTTP response
+* ###  Match HTTP response
 ```
     public static <T extends HttpResponse> Map<String, Object> matchHttpResponse(String message, Object expected, T actual, MatchCondition... matchConditions)
 ```
@@ -83,6 +71,18 @@ CloseableHttpResponse response = builder.build().execute();
 ObjectMatcher.matchHttpResponse("Failed comparison", "{\"status\": 200, \"body\" : {\"text\": \"lorem ipsum\"}}", response);
 ```
 Each HTTP response field (status, headers, body, reason) is matched using the compare mechanisms from above.
+
+## Polling until successful match
+Match until condition is met or until timeout:
+```java
+   public static Map<String, Object> match(String message, Object expected, Supplier<Object> actualObjectSupplier, Integer pollingDurationSeconds,Long pollingIntervalMillis, Double exponentialBackOff, MatchCondition... matchConditions) 
+```
+Example:
+```java
+// Compare every 1000 millis until generated random number is 3 or until the timeout of 10s is reached  
+int expected = 3;
+ObjectMatcher.match("Comparison failed", expected, () -> generateRandomNumber(), 30, 3000, 1.0);
+```
 
 ## 4. Matching conditions
 The following match conditions can be used while comparing two objects:

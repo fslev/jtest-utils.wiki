@@ -5,7 +5,7 @@ The following types of matching mechanisms are supported:
 Two objects are matched by using 4 types of matching mechanisms, in this order:
 - If objects are JSONs, then match
 - If objects are XMLs, then match
-- Otherwise, if expected object is a String and contains valid regular expressions then match with the actual object. Numbers and nulls are automatically treated as Strings.  
+- Otherwise, if objects are Strings then match using java.util.regex.Matcher. Numbers and nulls are automatically treated as Strings.  
 - If any of the matching mechanisms from above cannot be applied, then objects are matched using equals().
 
 ```

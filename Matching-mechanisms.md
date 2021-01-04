@@ -5,14 +5,12 @@ The following types of matching mechanisms are supported:
 Two objects are matched by using 4 types of matching mechanisms, in this order:
 - If objects are JSONs, then match
 - If objects are XMLs, then match
-- Otherwise, if objects are Strings then match using java.util.regex.Matcher. Numbers and nulls are automatically treated as Strings.  
-- If any of the matching mechanisms from above cannot be applied, then objects are matched using equals().
+- Otherwise, match objects as Strings using java.util.regex.Matcher.
 
 ```
   if objects are JSONs then match  
   |_ if not, if objects are XMLs then match  
-     |_ if not, if objects are Strings, match using java java.util.regex.Matcher.matches()
-        |_ otherwise, match objects by using .equals()  
+     |_ if not, convert objects to Strings and match using java java.util.regex.Matcher.matches()
 ``` 
 ```java
 String expected = "{\"!b\":val1\",\"a\":\"val2\"}";

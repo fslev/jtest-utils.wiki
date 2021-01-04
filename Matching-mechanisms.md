@@ -10,7 +10,7 @@ Two objects are matched by using 4 types of matching mechanisms, in this order:
 ```
   if objects are JSONs then match  
   |_ if not, if objects are XMLs then match  
-     |_ if not, convert objects to Strings and match them using java java.util.regex.Matcher.matches()
+     |_ if not, convert objects to Strings and match them using java.util.regex.Matcher.matches()
 ``` 
 ```java
 String expected = "{\"!b\":val1\",\"a\":\"val2\"}";

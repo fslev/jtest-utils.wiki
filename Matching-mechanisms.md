@@ -120,4 +120,9 @@ Map<String, Object> props = ObjectMatcher.match(null, expected, actual);
 assertEquals("Hello", props.get("prop1"));
 assertEquals("world of many nations ", props.get("prop2"));
 assertEquals("And 7 continents...", props.get("prop3"));
+
+String expected = "{\"a\":\"~[val]\"}";
+String actual = "{\"b\":true,\"a\":2}";
+Map<String, Object> props = ObjectMatcher.match(null, expected, actual);
+assertEquals(2, props.get("val"));
 ```

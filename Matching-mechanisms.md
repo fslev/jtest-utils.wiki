@@ -2,7 +2,7 @@
 The following types of matching mechanisms are supported:
 
 * ### Match objects
-Two objects are matched by using 4 types of matching mechanisms, in this order:
+Two objects are matched by using three types of matching mechanisms, in this order:
 - If objects are JSONs, then match
 - If objects are XMLs, then match
 - Otherwise, match objects as Strings using java.util.regex.Matcher.

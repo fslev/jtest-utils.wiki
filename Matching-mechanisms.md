@@ -47,11 +47,12 @@ ObjectMatcher.matchString("Some message",expected, actual); //comparison passes
 ```  
 By default, the following regex modifiers are activated: case insensitivity (?i), dot all (?s) and multi line (?m).  
 In order to deactivate them, use their corresponding inline modifiers: (?-i) , (?-s) and/or (?-m).  
-Example:
+#### _Example_:
 ```java
 ObjectMatcher.matchString(null,"(?-i)lorem", "Lorem"); //comparison fails
 ObjectMatcher.matchString(null,"(?-i)Lorem", "Lorem"); //comparison passes
 ``` 
+
 * ### .equals() 
 (expected contains an invalid regex and pattern cannot compile. Thus, objects are compared using the equals method) 
 ```java

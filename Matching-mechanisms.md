@@ -49,6 +49,7 @@ The following regex modifiers are activated by default: case insensitivity (?i),
 In order to deactivate them, use their corresponding inline modifiers: (?-i) , (?-s) and/or (?-m).  
 #### _Example_:
 ```java
+ObjectMatcher.matchString(null,"lorem", "Lorem"); //comparison passes
 ObjectMatcher.matchString(null,"(?-i)lorem", "Lorem"); //comparison fails
 ObjectMatcher.matchString(null,"(?-i)Lorem", "Lorem"); //comparison passes
 ``` 

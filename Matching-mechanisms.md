@@ -45,7 +45,7 @@ String expected = "some .* text";
 String actual = "some dummy text";
 ObjectMatcher.matchString("Some message",expected, actual); //comparison passes
 ```  
-By default, the following regex modifiers are activated: case insensitivity (?i), dot all (?s) and multi line (?m).  
+The following regex modifiers are activated by default: case insensitivity (?i), dot all (?s) and multi line (?m).  
 In order to deactivate them, use their corresponding inline modifiers: (?-i) , (?-s) and/or (?-m).  
 #### _Example_:
 ```java
